@@ -18,7 +18,7 @@ To be shown to everyone on X, notes need to reach a status of Helpful. Additiona
 
 When rating a media note, contributors answer this additional question:
 
-![Media match rating question](../images/media-note-match-upgrade.png)
+![Media match rating question](../images/media-note-match-upgrade.svg)
 
 Currently, sufficient agreement is defined as:
 * 5+ raters with positive rater factors and 5+ raters with negative rater factors agree the note will be helpful if shown on all posts with matching media

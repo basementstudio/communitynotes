@@ -7,7 +7,7 @@ navWeight: 3
 
 Community Notes participants are able to see a tab of notes that could use their ratings, and receive notifications about notes that need help.
 
-![Community Notes home page, showing posts with notes to be rated](../images/home.png)
+![Community Notes home page, showing posts with notes to be rated](../images/home.svg)
 
 ### Needs Your Help tab
 
@@ -19,7 +19,7 @@ It contains a set of 15 posts that have notes that need more ratings (although t
 
 If a post has proposed notes, contributors will see a prompt to help rate them. Sometimes the prompt will show a preview of a proposed note. Previews are shown to help gather ratings from a wide range of people quickly, and are only shown some of the time, and only if a note meets certain [criteria](#criteria-for-needs-your-help-tab-alerts-and-note-proposal-previews).
 
-![Graphic showing two screenshots of the X app. The one on the left shows the note proposal prompt without a note preview, and the one on the right shows the note proposal prompt with a preview of one proposed note](../images/proposed-note-previews.png)
+![Graphic showing two screenshots of the X app. The one on the left shows the note proposal prompt without a note preview, and the one on the right shows the note proposal prompt with a preview of one proposed note](../images/proposed-note-previews.svg)
 
 Previews can appear anywhere you see proposed notes, for example in the Needs Your Help tab, in the Home timeline, etc.
 
@@ -27,7 +27,7 @@ Previews can appear anywhere you see proposed notes, for example in the Needs Yo
 
 To ensure contributors don't miss the opportunity to rate notes on posts getting a lot of attention, Community Notes sends alerts requesting help from time to time.
 
-![One screenshot showing a Community Notes Contributor profile page, highlighting the settings button on the top right. Another screenshot showing the settings screen where contributors can edit their alert frequency](../images/alerts-settings.png)
+![One screenshot showing a Community Notes Contributor profile page, highlighting the settings button on the top right. Another screenshot showing the settings screen where contributors can edit their alert frequency](../images/alerts-settings.svg)
 
 ### Criteria for Needs Your Help tab, alerts, and proposed note previews
 

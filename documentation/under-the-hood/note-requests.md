@@ -7,7 +7,7 @@ navWeight: 3
 
 People on X can request a Community Note on a post they believe would benefit from one. If there are enough requests, Community Notes contributors will see an alert, and can choose to propose a note. This gives people on X who are not contributors a way to help, and lets contributors know where notes might be found helpful.
 
-![Button to request a note, and banner showing what a contributor sees when there are requests on a post](../images/note-requests.png)
+![Button to request a note, and banner showing what a contributor sees when there are requests on a post](../images/note-requests.svg)
 
 ### Requesting a note
 

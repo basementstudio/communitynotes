@@ -9,11 +9,11 @@ Community Notes show when they’re found helpful by people who normally disagre
 
 A subset of Community Notes contributors — representing a wide range of viewpoints — will occasionally see a new callout in the product. The callout shows based on early and limited Like signals on the post. Contributors will then be able to rate and provide more feedback about the post, helping to develop an open source algorithm that could effectively identify posts liked by people from different perspectives.
 
-![Post got some likes from people with different perspectives](../images/got-some-likes-ratings.png)
+![Post got some likes from people with different perspectives](../images/got-some-likes-ratings.svg)
 
 If a post then receives sufficiently positive ratings — determined by an early, in-development open-source scoring algorithm — the callout will switch to indicate that the post seems to be liked by people from different perspectives. You can [see and learn more about the open-source algorithm](https://github.com/twitter/communitynotes/tree/main/liked-by-different-perspectives).
 
-![Post got liked by people with different perspectives](../images/liked-by-people-wide.png)
+![Post got liked by people with different perspectives](../images/liked-by-people-wide.svg)
 
 If your ratings help a note get recognized in this way, you’ll get a notification letting you know.
 

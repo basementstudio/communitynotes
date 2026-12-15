@@ -9,7 +9,7 @@ Collaborative Notes are a new way for the community to add context to posts. The
 
 This is a new, experimental feature, and we expect it to evolve based on contributor feedback.
 
-![A Collaborative Note on a post](../images/collaborative-notes.png)
+![A Collaborative Note on a post](../images/collaborative-notes.svg)
 
 ## How Collaborative Notes are created
 
