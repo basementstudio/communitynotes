@@ -1,6 +1,6 @@
 # Community Notes
 
-![](/documentation/images/help-rate-this-note-expanded.png)
+![](/documentation/images/help-rate-this-note-expanded.svg)
 
 ## Welcome to Community Notes's public repository
 

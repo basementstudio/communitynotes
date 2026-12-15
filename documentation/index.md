@@ -3,7 +3,7 @@ title: Introduction
 description: Learn everything about Community Notes, X's open-source program to create a better-informed world.
 ---
 
-![Screenshot of a mobile device showing a post with a Community Note.](./images/help-rate-this-note-expanded.png)
+![Screenshot of a mobile device showing a post with a Community Note.](./images/help-rate-this-note-expanded.svg)
 
 ## Community Notes: a collaborative way to add helpful context to posts and keep people better informed
 

@@ -9,7 +9,7 @@ Anyone can read and rate Community Notes, but only contributors who've [unlocked
 
 1. Click or tap the ••• menu on the post's top right and then **Write a Community Note**.
 
-![a post with the options menu open. “Write a Community Note” listed as the last item](../images/writing-notes.png)
+![a post with the options menu open. “Write a Community Note” listed as the last item](../images/writing-notes.svg)
 
 2. Answer the required multiple choice questions and write the context you feel would help others understand why that post is or is not misleading.
 

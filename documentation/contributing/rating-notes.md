@@ -17,13 +17,13 @@ Go to the [**Community Notes Home page**](https://communitynotes.x.com) and choo
 
 - **Rated Helpful:** Contains posts with at least one note rated helpful by the community.
 
-![Community Notes home page, showing posts with notes to be rated](../images/home.png)
+![Community Notes home page, showing posts with notes to be rated](../images/home.svg)
 
 ## Rating notes on X
 
 Community Notes contributors and people on X may also see notes and prompts in their timeline when browsing X.
 
-![post with a community notes prompt](../images/notes-on-twitter.png)
+![post with a community notes prompt](../images/notes-on-twitter.svg)
 
 ## Rating Impact
 

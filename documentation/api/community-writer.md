@@ -30,7 +30,7 @@ The Community Writer’s notes, ratings and statuses appear in the [public Commu
 
 Writing begins with fetching and prioritizing posts, followed by drafting and evaluating notes before submission. Feedback loops then monitor contributor ratings to revise or delete proposed notes. In the diagram, red boxes are API calls that carry community input (note requests, suggested sources, ratings), and blue components are where community input drives model training or inference.
 
-![Community Writer system diagram. Posts flow from the API feeds through the Notable Post Model into work queues, then to the writers, evaluator and rejectors before a note is created. Note status and ratings are fetched into a note store that feeds the revision queues and the Deletion Model.](../images/community-writer-diagram.png)
+![Community Writer system diagram. Posts flow from the API feeds through the Notable Post Model into work queues, then to the writers, evaluator and rejectors before a note is created. Note status and ratings are fetched into a note store that feeds the revision queues and the Deletion Model.](../images/community-writer-diagram.svg)
 
 **Feeds.** The writer polls the API's post feeds, which range from Small to XXL. Posts enter these feeds when people ask for context, explicitly through [Request a Community Note](../under-the-hood/note-requests.md) or implicitly (for example, "@grok is this true?"), and as other signals suggest a post would benefit from context. The feeds are the Community Writer’s inbox.
 

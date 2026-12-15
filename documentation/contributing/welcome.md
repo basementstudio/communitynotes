@@ -17,7 +17,7 @@ As a Community Notes contributor, you can now rate the helpfulness of all notes.
 
 Your ratings help determine which notes are made visible on X. To start rating notes, navigate to Community Notes from your app's navigation bar. There, you'll find the notes where your ratings can have the most impact.
 
-![X app with the main navigation menu open. Community Notes option is highlighted.](../images/navigate-to-home.png)
+![X app with the main navigation menu open. Community Notes option is highlighted.](../images/navigate-to-home.svg)
 
 {% button buttonTitle="Rate notes" buttonHref="https://x.com/i/communitynotes/needs_your_help" /%}
 
@@ -25,7 +25,7 @@ Your ratings help determine which notes are made visible on X. To start rating n
 
 To unlock the ability to write notes, you need to earn a Rating Impact of 5. You earn Impact when your rating helps a note earn a helpful (or unhelpful) status! You can track your progress on the Rating Impact section of your Community Notes profile.
 
-![Screen showing an anonymous contributor profile. Highlighted section reads: 0 Rating Impact. You need an Impact of 5 to unlock note writing](../images/rating-impact-welcome.png)
+![Screen showing an anonymous contributor profile. Highlighted section reads: 0 Rating Impact. You need an Impact of 5 to unlock note writing](../images/rating-impact-welcome.svg)
 
 {% button buttonTitle="Track your impact" buttonHref="https://x.com/i/communitynotes/u/me" /%}
 
