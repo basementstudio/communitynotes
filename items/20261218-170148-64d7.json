@@ -1,0 +1,19 @@
+{
+  "id": "20261218-170148-64d7",
+  "status": "open",
+  "page": "/en/guide/about/introduction",
+  "source": "documentation/about/introduction.md",
+  "heading": "Community Notes",
+  "quote": "A collaborative way to add helpful context to posts and keep people better informed",
+  "pr": null,
+  "createdAt": "2026-12-18T17:01:48.190Z",
+  "updatedAt": "2026-12-18T17:01:48.190Z",
+  "messages": [
+    {
+      "from": "user",
+      "author": "valebearzotti",
+      "at": "2026-12-18T17:01:48.190Z",
+      "text": "Test message from the preview check, please ignore."
+    }
+  ]
+}
