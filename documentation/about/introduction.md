@@ -4,10 +4,6 @@ description: Learn everything about Community Notes, X's open-source program to 
 navWeight: 10
 ---
 
-![Screenshot of a mobile device showing a post with a Community Note.](../images/help-rate-this-note-expanded.svg)
-
-## Community Notes: a collaborative way to add helpful context to posts and keep people better informed
-
 Community Notes aims to create a better-informed world, by empowering people on X to collaboratively add helpful notes to posts that might be misleading.
 
 {% inline wrap="false" %}
@@ -47,6 +43,8 @@ X doesn’t rate or moderate notes (unless they break X's [Rules](https://help.x
 It’s important for people to understand how Community Notes works, and to be able to help shape it. The program is built on transparency: all contributions are published daily, and our ranking algorithm can be inspected by anyone. Learn more how it works [under the hood](../under-the-hood/download-data.md).
 {% /stack %}
 {% /inline %}
+
+![Screenshot of a mobile device showing a post with a Community Note.](../images/help-rate-this-note-expanded.svg)
 
 {% box backgroundColor="gray-100" cornerRadius="radius-16" topPadding="space-12" bottomPadding="space-12" leftPadding="space-24" rightPadding="space-24" %}
 {% inline align="space-between" alignY="center" %}
