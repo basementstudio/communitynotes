@@ -7,7 +7,7 @@ import { BRANCH, REPOSITORY, createItem, listItems, now, updateItem, viewerLogin
 const UI_PREFIX = "/__feedback"
 const PORT = Number(process.env.PORT ?? 4400)
 const UPSTREAM = new URL(process.env.GUIDE_UPSTREAM ?? "http://localhost:3000")
-const START_PATH = process.env.GUIDE_START_PATH ?? "/en/guide"
+const START_PATH = process.env.GUIDE_START_PATH ?? "/en/guide/about/introduction"
 const APP_HTML = readFileSync(new URL("./app.html", import.meta.url), "utf8")
 
 const viewer = await viewerLogin()

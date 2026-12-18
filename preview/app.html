@@ -15,6 +15,7 @@
     color: var(--text);
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body { margin: 0; height: 100vh; display: grid; grid-template-columns: 1fr 400px; background: var(--bg); }
   main { display: grid; grid-template-rows: auto 1fr; min-width: 0; border-right: 1px solid var(--line); }
   .bar { display: flex; gap: 8px; align-items: center; padding: 10px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
@@ -127,7 +128,8 @@
 
   function headingBefore(doc, node) {
     let found = null
-    for (const heading of doc.querySelectorAll("h1, h2, h3, h4")) {
+    const scope = doc.querySelector("article") ?? doc
+    for (const heading of scope.querySelectorAll("h1, h2, h3, h4, h5, h6")) {
       if (heading.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING || heading.contains(node)) found = heading
     }
     return found?.textContent.trim() || null
