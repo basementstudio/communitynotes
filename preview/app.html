@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide feedback</title>
+<style>
+  :root {
+    --bg: #f6f6f4; --panel: #ffffff; --line: #e4e4e0; --text: #16160f; --muted: #6d6d66;
+    --accent: #1d9bf0; --accent-ink: #ffffff; --quote: #f1f6fb;
+    --open: #8a6d00; --open-bg: #fff4cc; --working: #0b62a8; --working-bg: #dcefff;
+    --ask: #a3330b; --ask-bg: #ffe3d6; --review: #5b2fa8; --review-bg: #ece2ff;
+    --done: #1d6b35; --done-bg: #dcf3e2;
+    font: 14px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--text);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: grid; grid-template-columns: 1fr 400px; background: var(--bg); }
+  main { display: grid; grid-template-rows: auto 1fr; min-width: 0; border-right: 1px solid var(--line); }
+  .bar { display: flex; gap: 8px; align-items: center; padding: 10px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .bar input { flex: 1; font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+  .bar button, .ghost { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); cursor: pointer; }
+  iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+  aside { display: grid; grid-template-rows: auto auto 1fr; min-height: 0; background: var(--panel); }
+  header { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); }
+  header h1 { margin: 0; font-size: 15px; }
+  header p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+  form { padding: 12px 16px 14px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+  .context { display: grid; gap: 6px; }
+  .chip { display: flex; gap: 6px; align-items: flex-start; font-size: 12px; color: var(--muted); }
+  .chip b { color: var(--text); font-weight: 600; flex: none; }
+  .chip span { overflow-wrap: anywhere; }
+  .chip button { margin-left: auto; border: 0; background: none; color: var(--muted); cursor: pointer; padding: 0 2px; }
+  blockquote { margin: 0; padding: 6px 10px; border-left: 3px solid var(--accent); background: var(--quote); border-radius: 0 6px 6px 0; font-size: 12px; max-height: 96px; overflow: auto; white-space: pre-wrap; }
+  textarea { font: inherit; width: 100%; min-height: 84px; resize: vertical; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .hint { color: var(--muted); font-size: 12px; }
+  .primary { margin-left: auto; font: inherit; font-weight: 600; padding: 7px 14px; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+  .primary:disabled { opacity: .5; cursor: default; }
+  .list { overflow: auto; min-height: 0; }
+  .tabs { display: flex; gap: 4px; padding: 10px 16px 0; }
+  .tabs button { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; }
+  .tabs button[aria-pressed="true"] { background: var(--text); color: var(--panel); border-color: var(--text); }
+  .tabs .count { margin-left: auto; color: var(--muted); font-size: 12px; align-self: center; }
+  .item { padding: 12px 16px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+  .item-head { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+  .item-head a { color: inherit; }
+  .status { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+  .status.open { color: var(--open); background: var(--open-bg); }
+  .status.working { color: var(--working); background: var(--working-bg); }
+  .status.needs-reply { color: var(--ask); background: var(--ask-bg); }
+  .status.in-review { color: var(--review); background: var(--review-bg); }
+  .status.done { color: var(--done); background: var(--done-bg); }
+  .msg { display: grid; gap: 2px; }
+  .msg .who { font-size: 11px; color: var(--muted); }
+  .msg .text { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .msg.agent .text { padding: 6px 10px; background: var(--bg); border-radius: 8px; }
+  .item textarea { min-height: 56px; }
+  .item .row button { font-size: 12px; }
+  .empty { padding: 24px 16px; color: var(--muted); }
+  .error { color: var(--ask); font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="bar">
+    <button type="button" id="back" title="Back">←</button>
+    <input id="address" spellcheck="false" aria-label="Guide path">
+    <button type="button" id="reload" title="Reload">Reload</button>
+  </div>
+  <iframe id="guide" title="Guide preview"></iframe>
+</main>
+<aside>
+  <header>
+    <h1>Guide feedback</h1>
+    <p id="who">Messages go to basementstudio/communitynotes · guide-feedback. The agent picks them up from there.</p>
+  </header>
+  <form id="composer">
+    <div class="context">
+      <div class="chip"><b>Page</b><span id="ctx-page"></span></div>
+      <div class="chip" id="ctx-heading-row" hidden><b>Section</b><span id="ctx-heading"></span><button type="button" id="clear-heading" aria-label="Clear section">✕</button></div>
+      <div id="ctx-quote-row" hidden>
+        <div class="chip"><b>Quote</b><button type="button" id="clear-quote" aria-label="Clear quote">✕</button></div>
+        <blockquote id="ctx-quote"></blockquote>
+      </div>
+    </div>
+    <textarea id="message" placeholder="What should change? Select text on the page to quote it."></textarea>
+    <div class="row">
+      <span class="hint">⌘↩ to send</span>
+      <span class="error" id="send-error"></span>
+      <button class="primary" id="send" type="submit">Send to agent</button>
+    </div>
+  </form>
+  <div class="list">
+    <div class="tabs">
+      <button type="button" data-scope="page" aria-pressed="true">This page</button>
+      <button type="button" data-scope="all" aria-pressed="false">All</button>
+      <button type="button" data-scope="active" aria-pressed="false">Not done</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div id="items"></div>
+  </div>
+</aside>
+<script type="module">
+  const START_PATH = __START_PATH__
+  const STATUS_LABEL = { open: "Queued", working: "Agent working", "needs-reply": "Agent asked", "in-review": "PR open", done: "Done" }
+  const $ = (id) => document.getElementById(id)
+  const frame = $("guide")
+  const state = { page: START_PATH, heading: null, quote: null, scope: "page", items: [], open: new Set(), viewer: "" }
+
+  const savedPath = sessionStorage.getItem("guide-feedback-path")
+  frame.src = savedPath ?? START_PATH
+
+  function el(tag, props = {}, children = []) {
+    const node = Object.assign(document.createElement(tag), props)
+    for (const child of [].concat(children)) if (child != null) node.append(child)
+    return node
+  }
+
+  function renderContext() {
+    $("ctx-page").textContent = state.page
+    $("ctx-heading-row").hidden = !state.heading
+    $("ctx-heading").textContent = state.heading ?? ""
+    $("ctx-quote-row").hidden = !state.quote
+    $("ctx-quote").textContent = state.quote ?? ""
+  }
+
+  function headingBefore(doc, node) {
+    let found = null
+    for (const heading of doc.querySelectorAll("h1, h2, h3, h4")) {
+      if (heading.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING || heading.contains(node)) found = heading
+    }
+    return found?.textContent.trim() || null
+  }
+
+  function watchFrame() {
+    let doc
+    try { doc = frame.contentDocument } catch { return }
+    if (!doc || doc.__feedbackWatched) return
+    doc.__feedbackWatched = true
+    doc.addEventListener("mouseup", () => {
+      const selection = doc.getSelection()
+      const text = selection?.toString().trim()
+      if (!text) return
+      state.quote = text.slice(0, 1200)
+      state.heading = headingBefore(doc, selection.anchorNode)
+      renderContext()
+      $("message").focus()
+    })
+  }
+
+  function syncLocation() {
+    let path
+    try { path = frame.contentWindow.location.pathname } catch { return }
+    if (!path || path === "blank") return
+    watchFrame()
+    if (path !== state.page) {
+      state.page = path
+      state.heading = null
+      state.quote = null
+      sessionStorage.setItem("guide-feedback-path", path)
+      renderContext()
+      renderItems()
+    }
+    if (document.activeElement !== $("address")) $("address").value = path
+  }
+
+  frame.addEventListener("load", syncLocation)
+  setInterval(syncLocation, 400)
+
+  $("address").addEventListener("keydown", (event) => {
+    if (event.key !== "Enter") return
+    const value = $("address").value.trim()
+    frame.src = value.startsWith("/") ? value : `/${value}`
+  })
+  $("reload").onclick = () => frame.contentWindow.location.reload()
+  $("back").onclick = () => frame.contentWindow.history.back()
+  $("clear-quote").onclick = () => { state.quote = null; renderContext() }
+  $("clear-heading").onclick = () => { state.heading = null; renderContext() }
+
+  async function api(path, body) {
+    const response = await fetch(`/__feedback/api${path}`, body === undefined ? {} : {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
+    })
+    const json = await response.json()
+    if (!response.ok) throw new Error(json.error ?? json.message ?? `HTTP ${response.status}`)
+    return json
+  }
+
+  async function refresh() {
+    try {
+      const { viewer, items } = await api("/items")
+      state.viewer = viewer
+      state.items = items
+      $("who").textContent = `Signed in to GitHub as ${viewer}. Messages go to basementstudio/communitynotes · guide-feedback, where the agent picks them up.`
+      renderItems()
+    } catch (error) {
+      $("items").replaceChildren(el("p", { className: "empty", textContent: `Could not load feedback: ${error.message}` }))
+    }
+  }
+
+  function visibleItems() {
+    if (state.scope === "page") return state.items.filter((item) => item.page === state.page)
+    if (state.scope === "active") return state.items.filter((item) => item.status !== "done")
+    return state.items
+  }
+
+  function timeAgo(iso) {
+    const minutes = Math.round((Date.now() - Date.parse(iso)) / 60000)
+    if (minutes < 1) return "just now"
+    if (minutes < 60) return `${minutes}m ago`
+    if (minutes < 1440) return `${Math.round(minutes / 60)}h ago`
+    return new Date(iso).toLocaleDateString()
+  }
+
+  function renderItem(item) {
+    const expanded = state.open.has(item.id) || item.status === "needs-reply"
+    const head = el("div", { className: "item-head" }, [
+      el("span", { className: `status ${item.status}`, textContent: STATUS_LABEL[item.status] ?? item.status }),
+      state.scope === "page" ? null : el("span", { textContent: item.page }),
+      item.pr ? el("a", { href: item.pr, target: "_blank", rel: "noreferrer", textContent: "PR" }) : null,
+      el("span", { style: "margin-left:auto", textContent: timeAgo(item.updatedAt) }),
+    ])
+    const parts = [head]
+    if (item.quote) parts.push(el("blockquote", { textContent: item.quote }))
+    const messages = expanded ? item.messages : item.messages.slice(0, 1)
+    for (const message of messages) {
+      parts.push(el("div", { className: `msg ${message.from}` }, [
+        expanded ? el("span", { className: "who", textContent: `${message.from === "agent" ? "Agent" : message.author} · ${timeAgo(message.at)}` }) : null,
+        el("span", { className: "text", textContent: message.text }),
+      ]))
+    }
+    if (!expanded && item.messages.length > 1) {
+      parts.push(el("span", { className: "hint", textContent: `${item.messages.length - 1} more message${item.messages.length > 2 ? "s" : ""}` }))
+    }
+    if (expanded) {
+      const reply = el("textarea", { placeholder: item.status === "needs-reply" ? "Answer the agent…" : "Add more instructions…" })
+      const error = el("span", { className: "error" })
+      const act = (action) => async () => {
+        try {
+          await api(`/items/${item.id}/${action}`, { text: reply.value })
+          await refresh()
+        } catch (failure) { error.textContent = failure.message }
+      }
+      const sendReply = el("button", { type: "button", className: "primary", textContent: "Reply", onclick: act("reply") })
+      reply.addEventListener("keydown", (event) => { if (event.key === "Enter" && event.metaKey) sendReply.click() })
+      const toggle = item.status === "done"
+        ? el("button", { type: "button", className: "ghost", textContent: "Reopen", onclick: act("reopen") })
+        : el("button", { type: "button", className: "ghost", textContent: "Mark done", onclick: act("resolve") })
+      const view = item.page !== state.page
+        ? el("button", { type: "button", className: "ghost", textContent: "Open page", onclick: () => { frame.src = item.page } })
+        : null
+      parts.push(reply, el("div", { className: "row" }, [toggle, view, error, sendReply]))
+    }
+    const node = el("div", { className: "item" }, parts)
+    node.addEventListener("click", (event) => {
+      if (expanded || event.target.closest("a, button, textarea")) return
+      state.open.add(item.id)
+      renderItems()
+    })
+    return node
+  }
+
+  function renderItems() {
+    const items = visibleItems()
+    $("count").textContent = `${items.length}`
+    const focused = document.activeElement
+    if (focused?.tagName === "TEXTAREA" && focused.closest("#items") && focused.value) return
+    $("items").replaceChildren(...(items.length
+      ? items.map(renderItem)
+      : [el("p", { className: "empty", textContent: state.scope === "page" ? "No feedback on this page yet." : "No feedback yet." })]))
+  }
+
+  for (const tab of document.querySelectorAll(".tabs button")) {
+    tab.onclick = () => {
+      state.scope = tab.dataset.scope
+      for (const other of document.querySelectorAll(".tabs button")) other.setAttribute("aria-pressed", String(other === tab))
+      renderItems()
+    }
+  }
+
+  $("composer").addEventListener("submit", async (event) => {
+    event.preventDefault()
+    const text = $("message").value.trim()
+    if (!text) return
+    $("send").disabled = true
+    $("send-error").textContent = ""
+    try {
+      const item = await api("/items", { text, page: state.page, heading: state.heading, quote: state.quote })
+      $("message").value = ""
+      state.quote = null
+      state.heading = null
+      state.open.add(item.id)
+      renderContext()
+      await refresh()
+    } catch (error) {
+      $("send-error").textContent = error.message
+    } finally {
+      $("send").disabled = false
+    }
+  })
+  $("message").addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && event.metaKey) $("composer").requestSubmit()
+  })
+
+  renderContext()
+  refresh()
+  setInterval(refresh, 15000)
+</script>
+</body>
+</html>
