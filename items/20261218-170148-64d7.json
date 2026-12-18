@@ -1,19 +1,25 @@
 {
   "id": "20261218-170148-64d7",
-  "status": "open",
+  "status": "needs-reply",
   "page": "/en/guide/about/introduction",
   "source": "documentation/about/introduction.md",
   "heading": "Community Notes",
   "quote": "A collaborative way to add helpful context to posts and keep people better informed",
   "pr": null,
   "createdAt": "2026-12-18T17:01:48.190Z",
-  "updatedAt": "2026-12-18T17:01:48.190Z",
+  "updatedAt": "2026-12-18T17:02:07.624Z",
   "messages": [
     {
       "from": "user",
       "author": "valebearzotti",
       "at": "2026-12-18T17:01:48.190Z",
       "text": "Test message from the preview check, please ignore."
+    },
+    {
+      "from": "agent",
+      "author": "agent",
+      "at": "2026-12-18T17:02:07.623Z",
+      "text": "Test reply from the agent CLI: should this sentence also change on the FAQ page?"
     }
   ]
 }
